@@ -50,17 +50,20 @@ const btnExplanation = document.getElementById('btnExplanation');
 const btnExam = document.getElementById('btnExam');
 
 const resultTitle = document.getElementById('resultTitle');
+const resultBadge = document.getElementById('resultBadge');
 const resultContent = document.getElementById('resultContent');
 const loadingIndicator = document.getElementById('loadingIndicator');
 const closeResultBtn = document.getElementById('closeResultBtn');
 const saveResultBtn = document.getElementById('saveResultBtn');
+const modelSelect = document.getElementById('modelSelect');
+const languageSelect = document.getElementById('languageSelect');
 
 // State
 let currentUser = null;
 let currentResult = null;
 let currentPromptType = null;
 
-const OPENAI_API_KEY = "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"; // User will need to provide this
+const OPENAI_API_KEY = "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"; 
 
 // --- Authentication ---
 // Automatically sign in anonymously so the user can save history without logging in
@@ -95,14 +98,13 @@ function hideAllSections() {
 // --- Navigation ---
 navItems.forEach(item => {
     item.addEventListener('click', () => {
-
         navItems.forEach(nav => nav.classList.remove('active'));
         item.classList.add('active');
         
         const target = item.dataset.target;
         hideAllSections();
 
-        if(target === 'home') {
+        if (target === 'home') {
             inputSection.classList.remove('hidden');
         } else if (target === 'history') {
             historySection.classList.remove('hidden');
@@ -115,7 +117,7 @@ navItems.forEach(item => {
 
 // --- History Logic ---
 async function loadHistory() {
-    if(!currentUser) return;
+    if (!currentUser) return;
     
     historyContent.innerHTML = '';
     historyLoading.classList.remove('hidden');
@@ -130,7 +132,7 @@ async function loadHistory() {
         const querySnapshot = await getDocs(q);
         historyLoading.classList.add('hidden');
 
-        if(querySnapshot.empty) {
+        if (querySnapshot.empty) {
             historyContent.innerHTML = `
                 <div class="empty-state">
                     <i class="ri-inbox-line"></i>
@@ -181,10 +183,11 @@ async function loadHistory() {
 
 // --- AI Features ---
 async function callOpenAI(prompt, systemMessage) {
-    if (OPENAI_API_KEY === "YOUR_OPENAI_API_KEY_HERE") {
+    if (!OPENAI_API_KEY || OPENAI_API_KEY === "YOUR_OPENAI_API_KEY_HERE") {
         throw new Error("Please add your OpenAI API key in app.js");
     }
 
+    const selectedModel = modelSelect ? modelSelect.value : "gpt-3.5-turbo";
     const response = await fetch("https://api.openai.com/v1/chat/completions", {
         method: "POST",
         headers: {
@@ -192,7 +195,7 @@ async function callOpenAI(prompt, systemMessage) {
             "Authorization": `Bearer ${OPENAI_API_KEY}`
         },
         body: JSON.stringify({
-            model: "gpt-3.5-turbo",
+            model: selectedModel,
             messages: [
                 { role: "system", content: systemMessage },
                 { role: "user", content: prompt }
@@ -219,7 +222,7 @@ async function processText(type) {
     currentPromptType = type;
     
     // UI Updates
-    inputSection.classList.add('hidden');
+    hideAllSections();
     resultsSection.classList.remove('hidden');
     resultContent.innerHTML = '';
     loadingIndicator.classList.remove('hidden');
@@ -228,18 +231,26 @@ async function processText(type) {
     let systemMsg = "";
     let userPrompt = text;
 
+    const lang = languageSelect ? languageSelect.value : 'banglish';
+    const langInstruction = lang === 'bangla' ? 'Respond entirely in Bengali (Bangla).' :
+                            lang === 'english' ? 'Respond entirely in English.' :
+                            'Use an easy mix of Bengali and English (Banglish).';
+
     switch (type) {
         case 'summary':
             resultTitle.innerText = "Smart Summary";
-            systemMsg = "You are a helpful study assistant. Summarize the user's text in 5-10 lines using clear bullet points.";
+            if (resultBadge) resultBadge.innerText = "Summary";
+            systemMsg = `You are a helpful study assistant. ${langInstruction} Summarize the user's text in 5-10 lines using clear bullet points.`;
             break;
         case 'explanation':
             resultTitle.innerText = "Simple Explanation";
-            systemMsg = "You are an expert tutor. Explain the following text in an easy-to-understand mix of Bengali and English (Banglish). Break down difficult technical terms.";
+            if (resultBadge) resultBadge.innerText = "Explanation";
+            systemMsg = `You are an expert tutor. ${langInstruction} Explain the following text in simple terms, breaking down technical words.`;
             break;
         case 'exam':
             resultTitle.innerText = "Exam Mode";
-            systemMsg = "You are a teacher preparing a student for an exam. Based on the text, generate 3-5 important questions and provide a concise 1-page revision note.";
+            if (resultBadge) resultBadge.innerText = "Exam Notes";
+            systemMsg = `You are a teacher. ${langInstruction} Based on the text, generate 3-5 important questions and a concise 1-page revision note.`;
             break;
     }
 
@@ -263,7 +274,7 @@ btnExam.addEventListener('click', () => processText('exam'));
 
 // --- Results Actions ---
 closeResultBtn.addEventListener('click', () => {
-    resultsSection.classList.add('hidden');
+    hideAllSections();
     inputSection.classList.remove('hidden');
 });
 
