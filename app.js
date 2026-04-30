@@ -60,9 +60,7 @@ let currentUser = null;
 let currentResult = null;
 let currentPromptType = null;
 
-// OpenAI API Key (WARNING: Using in frontend is insecure for production)
-// For local MVP testing only. You should move this to a backend later.
-const OPENAI_API_KEY = "YOUR_OPENAI_API_KEY_HERE"; // User will need to provide this
+const OPENAI_API_KEY = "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"; // User will need to provide this
 
 // --- Authentication ---
 // Automatically sign in anonymously so the user can save history without logging in
