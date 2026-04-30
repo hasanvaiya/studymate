@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>StudyMate AI</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/remixicon@3.5.0/fonts/remixicon.css" rel="stylesheet">
+</head>
+<body>
+    <div id="app" class="app-container">
+        <!-- Header -->
+        <header class="app-header">
+            <div class="logo">
+                <i class="ri-book-open-fill"></i> StudyMate AI
+            </div>
+            <div class="user-profile" id="userProfileBtn">
+                <i class="ri-user-line"></i>
+            </div>
+        </header>
+
+        <!-- Main Content Area -->
+        <main id="mainContent" class="main-content">
+            <!-- Input Section -->
+            <section id="inputSection" class="section glass-panel">
+                <div class="input-group">
+                    <label for="studyText">Paste your text here:</label>
+                    <textarea id="studyText" placeholder="Enter difficult text, long paragraphs, or study material..."></textarea>
+                </div>
+                
+                <div class="action-buttons">
+                    <button id="btnSummary" class="btn action-btn">
+                        <i class="ri-file-list-3-line"></i> Smart Summary
+                    </button>
+                    <button id="btnExplanation" class="btn action-btn">
+                        <i class="ri-translate"></i> Simple Explanation
+                    </button>
+                    <button id="btnExam" class="btn action-btn">
+                        <i class="ri-edit-box-line"></i> Exam Mode
+                    </button>
+                </div>
+            </section>
+
+            <!-- Results Section -->
+            <section id="resultsSection" class="section glass-panel hidden">
+                <div class="results-header">
+                    <h3 id="resultTitle">Result</h3>
+                    <button id="closeResultBtn" class="icon-btn"><i class="ri-close-line"></i></button>
+                </div>
+                <div id="loadingIndicator" class="loading hidden">
+                    <div class="spinner"></div>
+                    <p>AI is thinking...</p>
+                </div>
+                <div id="resultContent" class="result-content"></div>
+                <button id="saveResultBtn" class="btn secondary-btn mt-10">
+                    <i class="ri-save-line"></i> Save Note
+                </button>
+            </section>
+
+            <!-- History Section -->
+            <section id="historySection" class="section glass-panel hidden">
+                <div class="section-header">
+                    <h2><i class="ri-history-line"></i> Your History</h2>
+                    <p>Previously saved notes and summaries.</p>
+                </div>
+                <div id="historyLoading" class="loading hidden">
+                    <div class="spinner"></div>
+                    <p>Loading your notes...</p>
+                </div>
+                <div id="historyContent" class="history-list">
+                    <!-- History cards will be dynamically injected here -->
+                </div>
+            </section>
+
+            <!-- Settings Section -->
+            <section id="settingsSection" class="section glass-panel hidden">
+                <div class="section-header">
+                    <h2><i class="ri-settings-4-line"></i> Settings</h2>
+                    <p>Manage your account and preferences.</p>
+                </div>
+                <div class="settings-content">
+                    <div class="setting-item">
+                        <span><i class="ri-moon-line"></i> Dark Mode</span>
+                        <label class="switch">
+                            <input type="checkbox" checked disabled>
+                            <span class="slider round"></span>
+                        </label>
+                    </div>
+                    <div class="setting-item">
+                        <span><i class="ri-translate"></i> Language Default</span>
+                        <select class="custom-select" disabled>
+                            <option>Banglish (Mix)</option>
+                            <option>English</option>
+                            <option>Bangla</option>
+                        </select>
+                    </div>
+                </div>
+            </section>
+        </main>
+
+        <!-- Bottom Navigation -->
+        <nav class="bottom-nav">
+            <button class="nav-item active" data-target="home">
+                <i class="ri-home-5-line"></i>
+                <span>Home</span>
+            </button>
+            <button class="nav-item" data-target="history">
+                <i class="ri-history-line"></i>
+                <span>History</span>
+            </button>
+            <button class="nav-item" data-target="settings">
+                <i class="ri-settings-4-line"></i>
+                <span>Settings</span>
+            </button>
+        </nav>
+    </div>
+
+    <!-- Application Logic -->
+    <script type="module" src="app.js"></script>
+</body>
+</html>
