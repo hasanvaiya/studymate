@@ -3,6 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="StudyMate AI - Your smart study companion. Summarize, explain, and prepare for exams with AI.">
     <title>StudyMate AI</title>
     <link rel="stylesheet" href="style.css">
     <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
@@ -10,113 +11,143 @@
 </head>
 <body>
     <div id="app" class="app-container">
+
         <!-- Header -->
         <header class="app-header">
             <div class="logo">
-                <i class="ri-book-open-fill"></i> StudyMate AI
+                <i class="ri-water-flash-fill"></i> StudyMate AI
             </div>
-            <div class="user-profile" id="userProfileBtn">
+            <div class="user-profile" id="userProfileBtn" title="Profile">
                 <i class="ri-user-line"></i>
             </div>
         </header>
 
         <!-- Main Content Area -->
         <main id="mainContent" class="main-content">
-            <!-- Input Section -->
+
+            <!-- ── Home / Input Section ── -->
             <section id="inputSection" class="section glass-panel">
-                <div class="input-group">
-                    <label for="studyText">Paste your text here:</label>
-                    <textarea id="studyText" placeholder="Enter difficult text, long paragraphs, or study material..."></textarea>
+                <div class="hero-chip">
+                    <i class="ri-sparkling-2-fill"></i> AI-Powered Study Tool
                 </div>
-                
+                <h2>What are you studying?</h2>
+                <p style="margin-bottom: 16px;">Paste any difficult text and let the AI do the heavy lifting.</p>
+
+                <div class="input-group">
+                    <label for="studyText">📋 Your Text</label>
+                    <textarea
+                        id="studyText"
+                        placeholder="Paste your textbook paragraph, lecture notes, or any complex material here...">
+                    </textarea>
+                </div>
+
                 <div class="action-buttons">
                     <button id="btnSummary" class="btn action-btn">
-                        <i class="ri-file-list-3-line"></i> Smart Summary
+                        <i class="ri-file-list-3-line"></i>
+                        <span>Smart Summary</span>
                     </button>
                     <button id="btnExplanation" class="btn action-btn">
-                        <i class="ri-translate"></i> Simple Explanation
+                        <i class="ri-translate-2"></i>
+                        <span>Simple Explanation</span>
                     </button>
                     <button id="btnExam" class="btn action-btn">
-                        <i class="ri-edit-box-line"></i> Exam Mode
+                        <i class="ri-graduation-cap-line"></i>
+                        <span>Exam Mode</span>
                     </button>
                 </div>
             </section>
 
-            <!-- Results Section -->
+            <!-- ── Results Section ── -->
             <section id="resultsSection" class="section glass-panel hidden">
                 <div class="results-header">
-                    <h3 id="resultTitle">Result</h3>
-                    <button id="closeResultBtn" class="icon-btn"><i class="ri-close-line"></i></button>
+                    <div>
+                        <h3 id="resultTitle">Result</h3>
+                        <span class="result-badge" id="resultBadge">AI Generated</span>
+                    </div>
+                    <button id="closeResultBtn" class="icon-btn" title="Back to Home">
+                        <i class="ri-close-line"></i>
+                    </button>
                 </div>
+
                 <div id="loadingIndicator" class="loading hidden">
                     <div class="spinner"></div>
                     <p>AI is thinking...</p>
                 </div>
+
                 <div id="resultContent" class="result-content"></div>
-                <button id="saveResultBtn" class="btn secondary-btn mt-10">
-                    <i class="ri-save-line"></i> Save Note
+
+                <button id="saveResultBtn" class="btn secondary-btn mt-10 hidden">
+                    <i class="ri-bookmark-line"></i> Save to History
                 </button>
             </section>
 
-            <!-- History Section -->
+            <!-- ── History Section ── -->
             <section id="historySection" class="section glass-panel hidden">
                 <div class="section-header">
-                    <h2><i class="ri-history-line"></i> Your History</h2>
-                    <p>Previously saved notes and summaries.</p>
+                    <h2><i class="ri-bookmark-3-line"></i> Saved Notes</h2>
+                    <p>Tap any card to read the full content.</p>
                 </div>
                 <div id="historyLoading" class="loading hidden">
                     <div class="spinner"></div>
                     <p>Loading your notes...</p>
                 </div>
                 <div id="historyContent" class="history-list">
-                    <!-- History cards will be dynamically injected here -->
+                    <!-- History cards injected here -->
                 </div>
             </section>
 
-            <!-- Settings Section -->
+            <!-- ── Settings Section ── -->
             <section id="settingsSection" class="section glass-panel hidden">
                 <div class="section-header">
-                    <h2><i class="ri-settings-4-line"></i> Settings</h2>
-                    <p>Manage your account and preferences.</p>
+                    <h2><i class="ri-settings-3-line"></i> Settings</h2>
+                    <p>Your preferences and app info.</p>
                 </div>
                 <div class="settings-content">
                     <div class="setting-item">
-                        <span><i class="ri-moon-line"></i> Dark Mode</span>
+                        <span><i class="ri-moon-clear-line"></i> Dark Mode</span>
                         <label class="switch">
                             <input type="checkbox" checked disabled>
                             <span class="slider round"></span>
                         </label>
                     </div>
                     <div class="setting-item">
-                        <span><i class="ri-translate"></i> Language Default</span>
-                        <select class="custom-select" disabled>
-                            <option>Banglish (Mix)</option>
-                            <option>English</option>
-                            <option>Bangla</option>
+                        <span><i class="ri-global-line"></i> AI Language</span>
+                        <select class="custom-select" id="languageSelect">
+                            <option value="banglish">Banglish (Mix)</option>
+                            <option value="english">English</option>
+                            <option value="bangla">Bangla</option>
+                        </select>
+                    </div>
+                    <div class="setting-item">
+                        <span><i class="ri-robot-2-line"></i> AI Model</span>
+                        <select class="custom-select" id="modelSelect">
+                            <option value="gpt-3.5-turbo">GPT-3.5 Turbo</option>
+                            <option value="gpt-4o">GPT-4o</option>
                         </select>
                     </div>
                 </div>
             </section>
+
         </main>
 
         <!-- Bottom Navigation -->
         <nav class="bottom-nav">
-            <button class="nav-item active" data-target="home">
-                <i class="ri-home-5-line"></i>
+            <button class="nav-item active" data-target="home" id="navHome">
+                <i class="ri-home-5-fill"></i>
                 <span>Home</span>
             </button>
-            <button class="nav-item" data-target="history">
-                <i class="ri-history-line"></i>
-                <span>History</span>
+            <button class="nav-item" data-target="history" id="navHistory">
+                <i class="ri-bookmark-3-line"></i>
+                <span>Saved</span>
             </button>
-            <button class="nav-item" data-target="settings">
-                <i class="ri-settings-4-line"></i>
+            <button class="nav-item" data-target="settings" id="navSettings">
+                <i class="ri-settings-3-line"></i>
                 <span>Settings</span>
             </button>
         </nav>
+
     </div>
 
-    <!-- Application Logic -->
     <script type="module" src="app.js"></script>
 </body>
 </html>
